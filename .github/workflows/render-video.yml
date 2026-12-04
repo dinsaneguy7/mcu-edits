@@ -39,7 +39,7 @@ jobs:
       - name: Render 16x9 1080p30 MP4
         working-directory: ${{ inputs.project_dir }}
         run: |
-          npx hyperframes render --output "${{ inputs.output_name }}" --width 1920 --height 1080 --fps 30
+          npx hyperframes render --output "${{ inputs.output_name }}" --resolution 1920x1080 --fps 30 --include-outside-files
 
       - name: Upload rendered video
         uses: actions/upload-artifact@v4
