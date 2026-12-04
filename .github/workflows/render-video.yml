@@ -1,0 +1,49 @@
+name: Render HyperFrames Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_dir:
+        description: "Path to HyperFrames project directory (e.g. Parts/Part_00_Foundation/Video_01_Welcome/render)"
+        required: true
+        type: string
+      output_name:
+        description: "Output MP4 filename (e.g. Video_01_Welcome.mp4)"
+        required: false
+        default: "output.mp4"
+        type: string
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install HyperFrames & dependencies
+        working-directory: ${{ inputs.project_dir }}
+        run: |
+          if [ -f package.json ]; then npm ci || npm install; fi
+          npx hyperframes --version || npm install -g hyperframes
+
+      - name: Render 16x9 1080p30 MP4
+        working-directory: ${{ inputs.project_dir }}
+        run: |
+          npx hyperframes render --output "${{ inputs.output_name }}" --width 1920 --height 1080 --fps 30
+
+      - name: Upload rendered video
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-video
+          path: ${{ inputs.project_dir }}/${{ inputs.output_name }}
+          retention-days: 14
