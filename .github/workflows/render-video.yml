@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       project_dir:
-        description: "Path to video folder (e.g. Parts/Part_00_Foundation/Video_01_Welcome)"
+        description: "Path to video folder"
         required: false
         default: "Parts/Part_00_Foundation/Video_01_Welcome"
         type: string
@@ -21,26 +21,21 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Install ffmpeg
+      - name: Set up Python 3.11
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install ffmpeg & Whisper
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          pip install openai-whisper
 
-      - name: Render 16x9 1080p30 MP4 with all assets + Gemini VO
+      - name: Build synced 16:9 video with Whisper captions + BGM
         working-directory: Parts/Part_00_Foundation/Video_01_Welcome
         run: |
-          # Normalize each of the 8 assets to 1920x1080 30fps (16:9)
-          ffmpeg -y -stream_loop -1 -i assets/1Drdoomreveal.mp4 -t 14 -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,setsar=1" -an -c:v libx264 -pix_fmt yuv420p seg1.mp4
-          ffmpeg -y -stream_loop -1 -i assets/2_stanleyandjack1.avif -t 12 -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,setsar=1" -an -c:v libx264 -pix_fmt yuv420p seg2.mp4
-          ffmpeg -y -loop 1 -i assets/2jackandstan.png -t 12 -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,setsar=1" -an -c:v libx264 -pix_fmt yuv420p seg3.mp4
-          ffmpeg -y -stream_loop -1 -i assets/V01-L03-CLIP.mp4 -t 15 -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,setsar=1" -an -c:v libx264 -pix_fmt yuv420p seg4.mp4
-          ffmpeg -y -stream_loop -1 -i assets/V01-L04-SPIDERMAN-CLIP.mp4 -t 14 -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,setsar=1" -an -c:v libx264 -pix_fmt yuv420p seg5.mp4
-          ffmpeg -y -stream_loop -1 -i assets/V01-L04-HULK-CLIP.mp4 -t 13 -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,setsar=1" -an -c:v libx264 -pix_fmt yuv420p seg6.mp4
-          ffmpeg -y -stream_loop -1 -i assets/V01-L04-XMEN-CLIP.mp4 -t 13 -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,setsar=1" -an -c:v libx264 -pix_fmt yuv420p seg7.mp4
-          ffmpeg -y -stream_loop -1 -i assets/V01-L04-XMEN-TRAILER.mp4 -t 14 -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,setsar=1" -an -c:v libx264 -pix_fmt yuv420p seg8.mp4
-
-          printf "file 'seg1.mp4'\nfile 'seg2.mp4'\nfile 'seg3.mp4'\nfile 'seg4.mp4'\nfile 'seg5.mp4'\nfile 'seg6.mp4'\nfile 'seg7.mp4'\nfile 'seg8.mp4'\n" > concat.txt
-          ffmpeg -y -f concat -safe 0 -i concat.txt -i vo.mp3 -c:v copy -c:a aac -b:a 192k -af "loudnorm=I=-16:TP=-1.5:LRA=11" -shortest "${{ inputs.output_name }}"
+          python3 build_video.py
 
       - name: Upload rendered video
         uses: actions/upload-artifact@v4
