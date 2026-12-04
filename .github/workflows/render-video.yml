@@ -31,7 +31,7 @@ jobs:
         run: |
           # Normalize each of the 8 assets to 1920x1080 30fps (16:9)
           ffmpeg -y -stream_loop -1 -i assets/1Drdoomreveal.mp4 -t 14 -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,setsar=1" -an -c:v libx264 -pix_fmt yuv420p seg1.mp4
-          ffmpeg -y -loop 1 -i assets/2_stanleyandjack1.avif -t 12 -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,setsar=1" -an -c:v libx264 -pix_fmt yuv420p seg2.mp4
+          ffmpeg -y -stream_loop -1 -i assets/2_stanleyandjack1.avif -t 12 -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,setsar=1" -an -c:v libx264 -pix_fmt yuv420p seg2.mp4
           ffmpeg -y -loop 1 -i assets/2jackandstan.png -t 12 -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,setsar=1" -an -c:v libx264 -pix_fmt yuv420p seg3.mp4
           ffmpeg -y -stream_loop -1 -i assets/V01-L03-CLIP.mp4 -t 15 -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,setsar=1" -an -c:v libx264 -pix_fmt yuv420p seg4.mp4
           ffmpeg -y -stream_loop -1 -i assets/V01-L04-SPIDERMAN-CLIP.mp4 -t 14 -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,setsar=1" -an -c:v libx264 -pix_fmt yuv420p seg5.mp4
