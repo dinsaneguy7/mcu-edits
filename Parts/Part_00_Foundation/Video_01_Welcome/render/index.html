@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Video 01: Welcome and What Marvel Is</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0a0b10;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: #ffffff;
+    }
+    .stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+    }
+    .beat {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .beat.active { opacity: 1; }
+    .beat video, .beat img.bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.78) contrast(1.06);
+    }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 45%, rgba(0,0,0,0.75) 100%);
+      pointer-events: none;
+    }
+    .badge {
+      position: absolute;
+      top: 40px;
+      right: 48px;
+      background: rgba(226, 54, 54, 0.92);
+      color: #fff;
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: 0.08em;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-transform: uppercase;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+    .label {
+      position: absolute;
+      bottom: 130px;
+      left: 72px;
+      background: rgba(10, 11, 16, 0.85);
+      border-left: 8px solid #e23636;
+      padding: 18px 32px;
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .roadmap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0d0f18 0%, #1a1016 100%);
+    }
+    .card {
+      background: rgba(255,255,255,0.06);
+      border: 2px solid rgba(255,255,255,0.15);
+      border-radius: 16px;
+      padding: 36px 44px;
+      text-align: center;
+    }
+    .card.highlight {
+      border-color: #e23636;
+      background: rgba(226, 54, 54, 0.15);
+    }
+    .card h2 { font-size: 36px; font-weight: 900; margin-bottom: 8px; }
+    .card p { font-size: 22px; color: #b8bfd4; }
+    .arrow { font-size: 48px; color: #e23636; font-weight: 900; }
+  </style>
+</head>
+<body>
+  <div id="composition" class="stage" data-duration="108.3" data-fps="30" data-width="1920" data-height="1080">
+    <audio src="../vo.mp3" autoplay></audio>
+
+    <div class="beat active" data-start="0" data-end="18">
+      <video src="../assets/1Drdoomreveal.mp4" muted playsinline></video>
+      <div class="vignette"></div>
+      <div class="badge">AVENGERS: DOOMSDAY</div>
+      <div class="label">2026: DOCTOR DOOM</div>
+    </div>
+
+    <div class="beat" data-start="18" data-end="38">
+      <img class="bg" src="../assets/2_stanleyandjack1.avif" alt="Stan Lee and Jack Kirby" />
+      <div class="vignette"></div>
+      <div class="badge">1961 • NEW YORK</div>
+      <div class="label">STAN LEE &amp; JACK KIRBY</div>
+    </div>
+
+    <div class="beat" data-start="38" data-end="60">
+      <video src="../assets/V01-L03-CLIP.mp4" muted playsinline></video>
+      <div class="vignette"></div>
+      <div class="badge">1961 → 1968</div>
+      <div class="label">ONE SHARED WORLD</div>
+    </div>
+
+    <div class="beat" data-start="60" data-end="68">
+      <video src="../assets/V01-L04-SPIDERMAN-CLIP.mp4" muted playsinline></video>
+      <div class="vignette"></div>
+      <div class="badge">SONY PICTURES</div>
+      <div class="label">SOLD-OFF RIGHTS: SPIDER-MAN</div>
+    </div>
+
+    <div class="beat" data-start="68" data-end="75">
+      <video src="../assets/V01-L04-HULK-CLIP.mp4" muted playsinline></video>
+      <div class="vignette"></div>
+      <div class="badge">UNIVERSAL</div>
+      <div class="label">SOLD-OFF RIGHTS: HULK</div>
+    </div>
+
+    <div class="beat" data-start="75" data-end="88">
+      <video src="../assets/V01-L04-XMEN-CLIP.mp4" muted playsinline></video>
+      <div class="vignette"></div>
+      <div class="badge">20TH CENTURY FOX</div>
+      <div class="label">SOLD-OFF RIGHTS: X-MEN</div>
+    </div>
+
+    <div class="beat" data-start="88" data-end="108.3">
+      <div class="roadmap">
+        <div class="card highlight"><h2>PART 00</h2><p>Foundation</p></div>
+        <div class="arrow">→</div>
+        <div class="card"><h2>PART 01–09</h2><p>The Infinity &amp; Multiverse Saga</p></div>
+        <div class="arrow">→</div>
+        <div class="card highlight"><h2>PART 10</h2><p>Avengers: Doomsday</p></div>
+      </div>
+      <div class="badge">MCU DOOMSDAY COURSE</div>
+    </div>
+  </div>
+
+  <script>
+    const beats = Array.from(document.querySelectorAll('.beat'));
+    window.__hyperframesSeek = (t) => {
+      for (const b of beats) {
+        const s = parseFloat(b.dataset.start);
+        const e = parseFloat(b.dataset.end);
+        const active = t >= s && t < e;
+        b.classList.toggle('active', active);
+        const v = b.querySelector('video');
+        if (v && active) {
+          v.currentTime = Math.max(0, t - s);
+        }
+      }
+    };
+  </script>
+</body>
+</html>

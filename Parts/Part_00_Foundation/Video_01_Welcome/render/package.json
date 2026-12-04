@@ -1,0 +1,8 @@
+{
+  "name": "video-01-welcome",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "render": "hyperframes render --output Video_01_Welcome.mp4 --width 1920 --height 1080 --fps 30"
+  }
+}
