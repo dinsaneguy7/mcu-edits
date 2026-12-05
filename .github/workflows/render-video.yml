@@ -39,13 +39,13 @@ jobs:
 
       - name: Upload to Google Drive (if RCLONE_CONFIG is set)
         env:
-          RCLONE_CONFIG: ${{ secrets.RCLONE_CONFIG }}
+          RCLONE_CONF_DATA: ${{ secrets.RCLONE_CONFIG }}
         run: |
-          if [ -n "$RCLONE_CONFIG" ]; then
+          if [ -n "$RCLONE_CONF_DATA" ]; then
             sudo apt-get install -y rclone
             mkdir -p ~/.config/rclone
-            printf '%s\n' "$RCLONE_CONFIG" > ~/.config/rclone/rclone.conf
-            rclone copy "Parts/Part_00_Foundation/Video_01_Welcome/${{ inputs.output_name }}" "mcudrive:Ideas/MCU/Parts/Part_00_Foundation/Video_01_Welcome/"
+            printf '%s\n' "$RCLONE_CONF_DATA" > ~/.config/rclone/rclone.conf
+            rclone --config ~/.config/rclone/rclone.conf copy "Parts/Part_00_Foundation/Video_01_Welcome/${{ inputs.output_name }}" "mcudrive:Ideas/MCU/Parts/Part_00_Foundation/Video_01_Welcome/"
           else
             echo "RCLONE_CONFIG not set, skipping Google Drive upload."
           fi
