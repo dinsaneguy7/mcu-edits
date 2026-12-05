@@ -1,15 +1,32 @@
-# Asset Shopping List — Part 00, Video 1: Welcome and What Marvel Is
+# Asset Requests — Video 01: Welcome and What Marvel Is
 
-Drop your collected files into:
-`g:\My Drive\Ideas\MCU\Parts\Part_00_Foundation\Video_01_Welcome\assets\`
+**Target:** `1920x1080`, `30fps`, `16:9` (~105.8s)  
+**Pacing:** 1 visual cut every **2.5–4s** (per `rea-video` breakdown of `ctc9GKudAkI`).
 
-Name each file by its **Request ID** (e.g., `V01-L02-CLIP.mp4`). Anything you skip will automatically use a stylized HyperFrames placeholder.
+---
 
-| Request ID | Needed For (Script Beat) | Type | What It Must Show | Source Suggestion | Length & Format | Audio | Priority |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `V01-L01-CLIP` | Opening hook: "Why *Avengers: Doomsday* matters" | Clip | Doctor Doom reveal or dramatic Avengers ensemble moment | Official *Avengers: Doomsday* teaser/announcement or *Endgame* portal scene | 3–5s, 16:9, 1080p+, MP4 | Muted | **Must have** |
-| `V01-L02-IMG` | "Stan Lee & Jack Kirby created Marvel" | Still | Classic photo of Stan Lee and Jack Kirby together | Wikimedia Commons / public interview still | 1080p+, JPG/PNG | — | **Nice to have** |
-| `V01-L03-CLIP` | "Marvel Comics vs. Marvel Studios" | Clip | Classic Marvel Comics page-flip logo intro | Any Marvel Studios intro (e.g., *Iron Man* 2008 or *Avengers* 2012) | 3–5s, 16:9, 1080p+, MP4 | Muted | **Must have** |
-| `V01-L04-CLIP` | "The Rights Split: Fox, Sony, Universal, Disney" | Clip | Quick montage of X-Men, Spider-Man (Tobey/Andrew), and Hulk | Official trailers for *X-Men* (2000), *Spider-Man* (2002), *The Incredible Hulk* (2008) | 3–4s each, 16:9, 1080p+, MP4 | Muted | **Nice to have** |
-| `V01-L05-BGM` | Background music bed (~6 min) | Music | Energetic, cinematic synth/orchestral explainer bed (non-distracting) | Royalty-free (Pixabay / Freesound / YouTube Audio Library) | 6+ min (or loopable), MP3/WAV | — | **Must have** |
-| `V01-L06-VO` | *(Optional)* Your own voiceover | Audio | If you want your own voice instead of AI TTS, record the script once I write it | Your mic recording | WAV/MP3 | — | **Optional** |
+## 1. Hero Pop-In Cards (0:00 – 0:32)
+*When the VO names each hero, pop in their image/card one after another:*
+- [ ] **Spider-Man** (swings around cities, no money)
+- [ ] **Iron Man** (high-tech suit, engineering)
+- [ ] **Superman** (DC comparison)
+- [ ] **Batman** (money + intelligence + trauma)
+- [ ] **Hulk** (gets angry, buildings get nervous)
+- [ ] **Thor** (thunder, hammer, family matters)
+- [ ] **Krrish** (Indian superhero flavour)
+- [ ] **Cultural Bridges (quick 1s flashes):** Ben 10, Power Rangers, Tom & Jerry, Shaktimaan, Stranger Things, Game of Thrones
+
+## 2. Marvel Comics & Creators (0:32 – 0:58)
+- [ ] **Marvel vs DC vs Krrish** split-screen graphic *(can be generated in code/HTML)*
+- [ ] **Stan Lee & Jack Kirby (1961)** photo
+- [ ] **1960s Marvel Comics covers** (Fantastic Four, Spider-Man, X-Men, Avengers)
+
+## 3. Sold-Off Rights Era (0:58 – 1:25)
+- [ ] **Sony Pictures** — Spider-Man clip/poster
+- [ ] **20th Century Fox** — X-Men / Fantastic Four clip/poster
+- [ ] **Universal** — Hulk clip/poster
+
+## 4. The MCU & Course Roadmap (1:25 – 1:46)
+- [ ] **Iron Man (2008)** clip/poster
+- [ ] **Doctor Doom / RDJ Comic-Con Reveal** clip
+- [ ] **Part 00 → Part 10 Roadmap** graphic *(generated in code/HTML)*
