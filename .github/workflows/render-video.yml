@@ -38,12 +38,17 @@ jobs:
           python3 build_video.py
 
       - name: Upload to Google Drive (if RCLONE_CONFIG is set)
-        if: ${{ secrets.RCLONE_CONFIG != '' }}
+        env:
+          RCLONE_CONFIG: ${{ secrets.RCLONE_CONFIG }}
         run: |
-          sudo apt-get install -y rclone
-          mkdir -p ~/.config/rclone
-          printf '%s\n' "${{ secrets.RCLONE_CONFIG }}" > ~/.config/rclone/rclone.conf
-          rclone copy "Parts/Part_00_Foundation/Video_01_Welcome/${{ inputs.output_name }}" "mcudrive:Ideas/MCU/Parts/Part_00_Foundation/Video_01_Welcome/"
+          if [ -n "$RCLONE_CONFIG" ]; then
+            sudo apt-get install -y rclone
+            mkdir -p ~/.config/rclone
+            printf '%s\n' "$RCLONE_CONFIG" > ~/.config/rclone/rclone.conf
+            rclone copy "Parts/Part_00_Foundation/Video_01_Welcome/${{ inputs.output_name }}" "mcudrive:Ideas/MCU/Parts/Part_00_Foundation/Video_01_Welcome/"
+          else
+            echo "RCLONE_CONFIG not set, skipping Google Drive upload."
+          fi
 
       - name: Upload rendered video
         uses: actions/upload-artifact@v4
