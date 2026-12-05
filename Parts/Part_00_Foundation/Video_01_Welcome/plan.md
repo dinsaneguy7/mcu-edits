@@ -17,8 +17,8 @@
 
 | # | Time (s) | Roll | Visual Asset / Source | Edit & Effect (`footage-effects` / `varg-video-edit-library`) | Overlay / Badge / SFX |
 |---|---|---|---|---|---|
-| 1 | 0.0–2.5 | A-Roll | Collage 1: Spider-Man, Iron Man, Superman, Batman, Hulk, Thor, Krrish | `0.25s` staggered pop-in (`scale 0.85→1.0`) | Badge: `FAMILIAR HEROES` • SFX: `pop` |
-| 2 | 2.5–5.0 | A-Roll | Collage 2: Ben 10, Power Rangers, Tom & Jerry, Shaktimaan, Stranger Things, GoT | Hard cut + subtle slide-left | Label: `YOU KNOW THESE` • SFX: `whoosh` |
+| 1 | 0.0–7.0 | A-Roll | Cumulative Pop-In Collage 1: Spider-Man → Iron Man → Superman → Batman → Hulk → Thor → Krrish | `0.25s` cumulative pop-in (each hero stays on screen) | Badge: `FAMILIAR HEROES` • SFX: `pop` |
+| 2 | 7.0–14.0 | A-Roll | Cumulative Pop-In Collage 2: Ben 10 → Power Rangers → Tom & Jerry → Shaktimaan → Stranger Things → GoT | `0.25s` cumulative pop-in (each show stays on screen) | Label: `YOU KNOW THESE` • SFX: `whoosh` |
 | 3 | 5.0–9.0 | B-Roll | Original "You recognise them" silhouette graphic | Dark `#0A0B10` canvas + spotlight sweep | Captions centered bottom |
 | 4 | 9.0–14.0 | A-Roll | `V01-L04-SPIDERMAN-CLIP.mp4` (`0–5s`) | `16:9` crop + `brightness 0.82` + vignette | Badge: `SPIDER-MAN` + empty-wallet icon |
 | 5 | 14.0–19.0 | A-Roll | Iron Man suiting-up clip (`5s`) | `zoom-punch 1.0→1.08` + blueprint/gear icon | Badge: `IRON MAN` • SFX: `servo` |
